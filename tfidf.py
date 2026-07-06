@@ -1,6 +1,6 @@
 import math
 from tokenizer import tokenize, remove_stopwords
-def process_text(text):
+def process_document(text):
     tokens = tokenize(text)
     filtered_tokens = remove_stopwords(tokens)
     return filtered_tokens
@@ -17,16 +17,19 @@ def compute_tf(tokens):
     return tf_dict
 
 def compute_idf(documents):
-    idf_dict={}
+    idf_dict = {}
     total_docs = len(documents)
-    if(total_docs==0):
+    if total_docs == 0:
         return idf_dict
     for doc in documents:
-        tokens = set(process_text(doc))
+        if isinstance(doc, str):
+            tokens = set(process_document(doc))
+        else:
+            tokens = set(doc)
         for token in tokens:
-            idf_dict[token] = idf_dict.get(token,0)+1
+            idf_dict[token] = idf_dict.get(token, 0) + 1
     for token in idf_dict:
-        idf_dict[token] = math.log(total_docs/(1+idf_dict[token]))
+        idf_dict[token] = math.log(total_docs / (1 + idf_dict[token]))
     return idf_dict
 def compute_tfidf(tf_dict, idf_dict):
     tfidf_dict = {}
@@ -44,7 +47,7 @@ if __name__ == "__main__":
     ]
     idf_dict = compute_idf(documents)
     for doc in documents:
-        tokens = process_text(doc)
+        tokens = process_document(doc)
         tf_dict = compute_tf(tokens)
         tfidf_dict = compute_tfidf(tf_dict, idf_dict)
         print(f"Document: {doc}")

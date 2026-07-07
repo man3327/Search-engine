@@ -1,6 +1,5 @@
 from tfidf import process_document, compute_tf, compute_idf
 from document import Document
-
 class Indexer:
     def __init__(self):
         self.documents = {}
@@ -19,11 +18,11 @@ class Indexer:
         self.idf_scores = compute_idf(all_tokens_list)
         self.inverted_index = {}
         for doc_id, tokens in self.doc_tokens.items():
-            for token in tokens:
-                if token not in self.inverted_index:
-                    self.inverted_index[token] = []
-                if doc_id not in self.inverted_index[token]:
-                    self.inverted_index[token].append(doc_id)
+            tf_scores = compute_tf(tokens)
+            for word, tf_val in tf_scores.items():
+                if word not in self.inverted_index:
+                    self.inverted_index[word] = {}
+                self.inverted_index[word][doc_id] = tf_val 
     def get_postings(self, word):
         return self.inverted_index.get(word, [])
     def get_idf(self, word):

@@ -17,12 +17,12 @@ class Searcher:
             vector[word] = tf * idf
         return vector
     def vectorize_document(self,doc_id):
+        tokens = self.indexer.doc_tokens[doc_id]
+        tf_scores = compute_tf(tokens)
         vector = {}
-        for word, postings in self.indexer.inverted_index.items():
-            if doc_id in postings:
-                tf_val = postings[doc_id]
-                idf_val = self.indexer.get_idf(word)
-                vector[word] = tf_val * idf_val
+        for word, tf_val in tf_scores.items():
+            idf_val = self.indexer.get_idf(word)
+            vector[word] = tf_val * idf_val
         return vector
     def search(self,query,top_k=5):
         query_tokens = process_document(query)

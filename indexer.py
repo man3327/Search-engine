@@ -24,6 +24,6 @@ class Indexer:
                     self.inverted_index[word] = {}
                 self.inverted_index[word][doc_id] = tf_val 
     def get_postings(self, word):
-        return self.inverted_index.get(word, [])
+        return self.inverted_index.get(word, {})
     def get_idf(self, word):
         return self.idf_scores.get(word, 0)
